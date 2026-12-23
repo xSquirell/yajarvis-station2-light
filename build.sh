@@ -12,5 +12,14 @@ cargo test --locked --target "$target" -- --test-threads=1
 RUSTFLAGS="--remap-path-prefix=$CARGO_HOME=/cargo --remap-path-prefix=$PWD=/station2-light" \
     cargo build --locked --release --target "$target"
 python3 package.py
-python3 smoke.py
+if [[ "${1:-}" == "--github-runner" && "${GITHUB_ACTIONS:-}" == true ]]; then
+    # Hosted Linux runners may have a virtual framebuffer. Keep all physical
+    # devices outside the smoke test and run it as the unprivileged runner.
+    sudo systemd-run --quiet --collect --wait --pipe \
+        --property=PrivateDevices=yes --property=NoNewPrivileges=yes \
+        --uid="$(id -u)" --gid="$(id -g)" --working-directory="$PWD" \
+        /usr/bin/python3 smoke.py
+else
+    python3 smoke.py
+fi
 (cd dist && sha256sum --check SHA256SUMS.txt)
