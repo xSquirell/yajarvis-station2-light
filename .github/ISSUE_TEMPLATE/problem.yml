@@ -1,0 +1,33 @@
+name: Проблема с подсветкой
+description: Панель не светится, выбран другой цвет или не срабатывает эффект
+title: "[Свет] "
+body:
+  - type: markdown
+    attributes:
+      value: Не прикладывайте полные журналы, ключи, настройки аккаунта, коды профилей или серийный номер.
+  - type: input
+    id: device
+    attributes:
+      label: Модель и архитектура
+      placeholder: Станция 2, station2, arm64
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Версии YaJarvis и плагина
+      placeholder: 0.11.2 и 0.2.0
+    validations:
+      required: true
+  - type: textarea
+    id: panel
+    attributes:
+      label: Результат «Проверить панель» и «Статус»
+      description: Укажите, есть ли другой активный источник подсветки и как прошло демо.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести проблему
+      description: Опишите действия, ожидаемый результат и что произошло на колонке.
+    validations:
+      required: true
